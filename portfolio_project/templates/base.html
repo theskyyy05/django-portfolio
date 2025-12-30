@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+
+        <div class="logo">
+            {{ title }}
+        </div>
+
+        <nav>
+            <ul class="nav-links">
+                {% for item in menu %}
+                    <li>
+                        <a href="{{ item.url }}"
+                           class="{% if active_page == item.key %}active{% endif %}">
+                            {{ item.name }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>{{ footer_text }}</p>
+</footer>
+
+</body>
+</html>

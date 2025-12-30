@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>{{ hero.name }}</h1>
+    <h2>{{ hero.role }}</h2>
+    <p>{{ hero.tagline }}</p>
+
+    <a class="btn" href="{{ hero.cta_link }}">
+        {{ hero.cta_text }}
+    </a>
+</section>
+
+<section class="skills">
+    <h2>Skills</h2>
+    <div class="skill-list">
+        {% for skill in skills %}
+            <span class="skill">{{ skill }}</span>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="stats">
+    {% for stat in stats %}
+        <div class="stat-box">
+            <h3>{{ stat.value }}</h3>
+            <p>{{ stat.label }}</p>
+        </div>
+    {% endfor %}
+</section>
+
+{% endblock %}
